@@ -1,0 +1,30 @@
+def largest_bitonic_at_most(n):
+    def is_bitonic(n):
+        str_num = str(n)
+        str_len = len(str_num)
+        
+        if str_len == 1:
+            return True
+        
+        def check_peak(i, peak_found):
+            if i >= str_len - 1:
+                return True
+            if str_num[i] < str_num[i + 1]:
+                if peak_found:
+                    return False
+                return check_peak(i + 1, False)
+            elif str_num[i] > str_num[i + 1]:
+                return check_peak(i + 1, True)
+            else:
+                return check_peak(i + 1, peak_found)
+        
+        return check_peak(0, False)
+    
+    def find_bitonic(current):
+        if current < 0:
+            return 0
+        if is_bitonic(current):
+            return current
+        return find_bitonic(current - 1)
+    
+    return find_bitonic(n)
